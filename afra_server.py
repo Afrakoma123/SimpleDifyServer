@@ -100,10 +100,7 @@ async def shutdown_event():
 
 # --- API Endpoint ---
 @app.post("/v1/chat-messages")
-async def chat_with_dify(
-    dify_request: DifyChatRequest,
-    authorization: Optional[str] = Header(None)
-):
+async def chat_with_dify(dify_request: DifyChatRequest, authorization: Optional[str] = Header(None)):
     if not settings.DIFY_API_KEY or settings.DIFY_API_KEY == "YOUR_DIFY_API_KEY_HERE":
         raise HTTPException(status_code=500, detail="Dify API Key is not configured on the server.")
 

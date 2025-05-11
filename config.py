@@ -2,6 +2,7 @@
 from pydantic import AnyHttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List
+from functools import lru_cache
 
 class Settings(BaseSettings):
     DIFY_API_KEY: str = "app-PEMCJgf4imsU1ejZHDett0pa" # Default to a placeholder
